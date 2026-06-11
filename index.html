@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المركز النموذجي للخدمات التموينيه ببورفؤاد اول</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="WhatsApp Image 2026-05-20 at 10.45.58 PM.jpeg" alt="شعار الوزارة" class="logo-icon" style="width: 50px; height: auto;">
+            <h2> بورفؤاد اول </h2>
+            <button class="toggle-btn" id="toggle-sidebar"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" data-section="home" class="active"><i class="fa-solid fa-home"></i> <span>الرئيسية</span></a></li>
+            <li><a href="#" data-section="services"><i class="fa-solid fa-clipboard-list"></i> <span>الخدمات</span></a></li>
+            <li><a href="#" data-section="citizens"><i class="fa-solid fa-users"></i> <span>المواطنين</span></a></li>
+            <li><a href="#" data-section="statistics"><i class="fa-solid fa-chart-pie"></i> <span>الإحصائيات</span></a></li>
+            <li><a href="#" data-section="reports"><i class="fa-solid fa-file-contract"></i> <span>التقارير</span></a></li>
+            <li><a href="#" data-section="settings"><i class="fa-solid fa-cog"></i> <span>الإعدادات</span></a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header for mobile toggle -->
+        <header class="mobile-header">
+            <button class="toggle-btn" id="mobile-toggle-sidebar"><i class="fa-solid fa-bars"></i></button>
+            <h2>المركز النموذجي للخدمات التموينيه ببورفؤاد اول</h2>
+        </header>
+
+        <div id="content-container">
+            <!-- Home Section -->
+            <section id="home-section" class="section active">
+                <div class="section-header">
+                    <h1>لوحة القيادة الرئيسية</h1>
+                    <p>مرحباً بك في نظام المركز النموذجي للخدمات التموينيه ببورفؤاد اول</p>
+                </div>
+                <div class="summary-cards">
+                    <div class="card glass">
+                        <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+                        <div class="card-info">
+                            <h3>عدد الخدمات</h3>
+                            <p class="value">5</p>
+                        </div>
+                    </div>
+                    <div class="card glass">
+                        <div class="card-icon"><i class="fa-solid fa-file-excel"></i></div>
+                        <div class="card-info">
+                            <h3>إجمالي الملفات المرفوعة</h3>
+                            <p class="value" id="home-total-files">0</p>
+                        </div>
+                    </div>
+                    <div class="card glass">
+                        <div class="card-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                        <div class="card-info">
+                            <h3>آخر رفع</h3>
+                            <p class="value" id="home-latest-upload">-</p>
+                        </div>
+                    </div>
+                    <div class="card glass">
+                        <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="card-info">
+                            <h3>إدخالات الإحصائيات</h3>
+                            <p class="value" id="home-stats-entries">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="quick-actions">
+                    <h2>إجراءات سريعة</h2>
+                    <div class="actions-container">
+                        <button class="btn btn-primary" onclick="navigateTo('services')"><i class="fa-solid fa-folder-open"></i> إدارة الملفات</button>
+                        <button class="btn btn-secondary" onclick="navigateTo('citizens')"><i class="fa-solid fa-users"></i> لوحة المواطنين</button>
+                        <button class="btn btn-secondary" onclick="navigateTo('statistics')"><i class="fa-solid fa-chart-bar"></i> فتح الإحصائيات</button>
+                        <button class="btn btn-accent" onclick="navigateTo('reports')"><i class="fa-solid fa-print"></i> إنشاء تقرير</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section id="services-section" class="section">
+                <div class="section-header">
+                    <h1>إدارة الخدمات</h1>
+                    <p>اختر الخدمة لاستعراض وإدارة ملفاتها</p>
+                </div>
+                <div class="services-grid" id="services-container">
+                    <!-- Cards will be populated by JS -->
+                </div>
+            </section>
+
+            <!-- Service Details Section (Dynamic view for specific service files) -->
+            <section id="service-details-section" class="section">
+                <div class="breadcrumb">
+                    <a href="#" onclick="navigateTo('home')">الرئيسية</a> /
+                    <a href="#" onclick="navigateTo('services')">الخدمات</a> /
+                    <span id="breadcrumb-service-name">اسم الخدمة</span>
+                </div>
+                
+                <div class="section-header" style="margin-top: 15px;">
+                    <h1 id="service-details-title">اسم الخدمة</h1>
+                    <p>إدارة ملفات Excel الخاصة بهذه الخدمة والمواطنين المرتبطين بها</p>
+                </div>
+
+                <div class="tabs-container">
+                    <button class="tab-btn active" id="tab-btn-files" onclick="switchServiceTab('files')"><i class="fa-solid fa-file-excel"></i> ملفات Excel</button>
+                    <button class="tab-btn" id="tab-btn-citizens" onclick="switchServiceTab('citizens')"><i class="fa-solid fa-users"></i> ملفات المواطنين</button>
+                </div>
+
+                <div id="service-files-tab" class="tab-content active">
+                    <div class="service-actions-bar glass">
+                        <div class="upload-wrapper">
+                            <button class="btn btn-primary" onclick="document.getElementById('service-file-upload').click()">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> رفع ملف Excel
+                            </button>
+                            <input type="file" id="service-file-upload" accept=".xls,.xlsx" style="display: none;" onchange="handleFileUpload(event)">
+                        </div>
+                        
+                        <div class="filters-wrapper">
+                            <div class="search-box">
+                                <i class="fa-solid fa-search"></i>
+                                <input type="text" id="files-search" placeholder="ابحث عن ملف..." onkeyup="filterFilesTable()">
+                            </div>
+                            <select id="files-sort" class="sort-dropdown" onchange="sortFilesTable()">
+                                <option value="date-desc">التاريخ (الأحدث)</option>
+                                <option value="date-asc">التاريخ (الأقدم)</option>
+                                <option value="name-asc">الاسم (أ-ي)</option>
+                                <option value="size-desc">الحجم (الأكبر)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="data-table-container glass" style="margin-top: 20px;">
+                        <table class="data-table" id="files-table">
+                            <thead>
+                                <tr>
+                                    <th>اسم الملف</th>
+                                    <th>تاريخ الرفع</th>
+                                    <th>حجم الملف</th>
+                                    <th>عدد الصفوف</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="files-table-body">
+                                <!-- Files populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="service-citizens-tab" class="tab-content" style="display: none;">
+                    <div class="service-actions-bar glass">
+                        <div class="filters-wrapper" style="width: 100%;">
+                            <div class="search-box" style="width: 100%; max-width: 400px;">
+                                <i class="fa-solid fa-search"></i>
+                                <input type="text" id="citizens-search" placeholder="ابحث بالاسم، الرقم القومي، أو الهاتف..." onkeyup="filterCitizensTable()" style="width: 100%;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="data-table-container glass" style="margin-top: 20px;">
+                        <table class="data-table" id="citizens-table">
+                            <thead>
+                                <tr>
+                                    <th>اسم المواطن</th>
+                                    <th>الرقم القومي</th>
+                                    <th>رقم الهاتف</th>
+                                    <th>تاريخ الإضافة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="citizens-table-body">
+                                <!-- Citizens populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Citizens Section (Dashboard) -->
+            <section id="citizens-section" class="section">
+                <div class="section-header">
+                    <h1>لوحة متابعة المواطنين</h1>
+                    <p>إحصائيات وبيانات المواطنين الموحدة عبر جميع الخدمات</p>
+                </div>
+                <div class="summary-cards">
+                    <div class="card glass">
+                        <div class="card-icon"><i class="fa-solid fa-users"></i></div>
+                        <div class="card-info">
+                            <h3>إجمالي المواطنين</h3>
+                            <p class="value" id="dash-total-citizens">0</p>
+                        </div>
+                    </div>
+                    <div class="card glass">
+                        <div class="card-icon"><i class="fa-solid fa-user-plus"></i></div>
+                        <div class="card-info">
+                            <h3>مواطنين جدد (آخر شهر)</h3>
+                            <p class="value" id="dash-new-citizens">0</p>
+                        </div>
+                    </div>
+                    <div class="card glass">
+                        <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+                        <div class="card-info">
+                            <h3>إجمالي الخدمات المقدمة</h3>
+                            <p class="value" id="dash-total-services">0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-lists-grid">
+                    <div class="dashboard-list glass">
+                        <h3><i class="fa-solid fa-clock"></i> أحدث المواطنين المضافين</h3>
+                        <ul id="dash-recent-citizens" class="recent-list">
+                            <!-- populated by JS -->
+                        </ul>
+                    </div>
+                    <div class="dashboard-list glass">
+                        <h3><i class="fa-solid fa-chart-pie"></i> توزيع المواطنين على الخدمات</h3>
+                        <div class="chart-container" style="height: 250px;">
+                            <canvas id="citizensServicesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics Section -->
+            <section id="statistics-section" class="section">
+                <div class="section-header">
+                    <h1>لوحة الإحصائيات</h1>
+                    <p>إدخال ومتابعة مؤشرات الأداء الرئيسية</p>
+                </div>
+                
+                <div class="stats-layout">
+                    <!-- Manual Inputs -->
+                    <div class="stats-input-panel glass">
+                        <h3>إدخال البيانات</h3>
+                        <form id="stats-form">
+                            <div class="form-group">
+                                <label>عدد المواطنين</label>
+                                <input type="number" id="stat-citizens" min="0" value="0">
+                            </div>
+                            <div class="form-group">
+                                <label>إجمالي الطلبات</label>
+                                <input type="number" id="stat-requests" min="0" value="0">
+                            </div>
+                            <div class="form-group">
+                                <label>الطلبات المنجزة</label>
+                                <input type="number" id="stat-completed" min="0" value="0">
+                            </div>
+                            <div class="form-group">
+                                <label>الطلبات المعلقة</label>
+                                <input type="number" id="stat-pending" min="0" value="0">
+                            </div>
+                            <div class="form-group">
+                                <label>طلبات الكارت الموحد</label>
+                                <input type="number" id="stat-unified" min="0" value="0">
+                            </div>
+                            <button type="button" class="btn btn-primary w-100" id="btn-update-stats"><i class="fa-solid fa-sync"></i> تحديث الإحصائيات</button>
+                        </form>
+                    </div>
+
+                    <!-- KPI Cards -->
+                    <div class="kpi-panel">
+                        <div class="kpi-card glass">
+                            <h4>إجمالي السجلات</h4>
+                            <div class="kpi-val" id="kpi-total">0</div>
+                        </div>
+                        <div class="kpi-card glass">
+                            <h4>نسبة الإنجاز</h4>
+                            <div class="kpi-val" id="kpi-completion">0%</div>
+                        </div>
+                        <div class="kpi-card glass">
+                            <h4>نسبة المعلق</h4>
+                            <div class="kpi-val" id="kpi-pending">0%</div>
+                        </div>
+                        <div class="kpi-card glass">
+                            <h4>معدل النجاح</h4>
+                            <div class="kpi-val" id="kpi-success">0%</div>
+                        </div>
+                        <div class="kpi-card glass">
+                            <h4>النمو الشهري</h4>
+                            <div class="kpi-val" id="kpi-growth">+5%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-grid">
+                    <div class="chart-container glass">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                    <div class="chart-container glass">
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                    <div class="chart-container glass">
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                    <div class="chart-container glass">
+                        <canvas id="doughnutChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports-section" class="section">
+                <div class="section-header">
+                    <h1>التقارير</h1>
+                    <p>استخراج تقارير شاملة للبيانات والإحصائيات</p>
+                </div>
+                
+                <div class="report-actions">
+                    <button class="btn btn-primary" id="btn-export-pdf"><i class="fa-solid fa-file-pdf"></i> تصدير PDF</button>
+                    <button class="btn btn-secondary" id="btn-print"><i class="fa-solid fa-print"></i> طباعة التقرير</button>
+                </div>
+
+                <div class="report-paper glass" id="report-content">
+                    <div class="report-header">
+                        <h2>تقرير نظام المركز النموذجي للخدمات التموينيه ببورفؤاد اول</h2>
+                        <p id="report-date"></p>
+                    </div>
+                    
+                    <div class="report-summary">
+                        <div class="report-item">
+                            <span>إجمالي الطلبات</span>
+                            <strong id="rep-total">0</strong>
+                        </div>
+                        <div class="report-item">
+                            <span>الطلبات المنجزة</span>
+                            <strong id="rep-completed">0</strong>
+                        </div>
+                        <div class="report-item">
+                            <span>الطلبات المعلقة</span>
+                            <strong id="rep-pending">0</strong>
+                        </div>
+                        <div class="report-item">
+                            <span>نسبة النجاح</span>
+                            <strong id="rep-success">0%</strong>
+                        </div>
+                    </div>
+
+                    <div class="report-table-container">
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>البيان</th>
+                                    <th>القيمة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>عدد المواطنين</td>
+                                    <td id="rep-tbl-citizens">0</td>
+                                </tr>
+                                <tr>
+                                    <td>طلبات الكارت الموحد</td>
+                                    <td id="rep-tbl-unified">0</td>
+                                </tr>
+                                <tr>
+                                    <td>إجمالي الملفات المرفوعة</td>
+                                    <td id="rep-tbl-files">0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings-section" class="section">
+                <div class="section-header">
+                    <h1>الإعدادات</h1>
+                    <p>تخصيص النظام وإدارة البيانات</p>
+                </div>
+                
+                <div class="settings-container glass">
+                    <div class="setting-group">
+                        <h3>المظهر</h3>
+                        <div class="theme-toggle">
+                            <button class="btn btn-outline active" id="btn-light-mode"><i class="fa-solid fa-sun"></i> الوضع الفاتح</button>
+                            <button class="btn btn-outline" id="btn-dark-mode"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="setting-group danger-zone">
+                        <h3>منطقة الخطر</h3>
+                        <p>حذف جميع البيانات المحفوظة في النظام (ملفات وإحصائيات).</p>
+                        <button class="btn btn-danger" id="btn-reset-data"><i class="fa-solid fa-trash-can"></i> إعادة ضبط النظام</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Excel Viewer Fullscreen Overlay -->
+    <div id="excel-viewer" class="excel-viewer-overlay">
+        <div class="excel-viewer-content glass">
+            <!-- Loading Indicator -->
+            <div id="viewer-loading" class="viewer-loading" style="display: none;">
+                <i class="fa-solid fa-spinner fa-spin"></i> جاري معالجة البيانات...
+            </div>
+            
+            <div class="viewer-header">
+                <div class="viewer-title-group">
+                    <button class="btn btn-secondary close-viewer-btn" onclick="closeExcelViewer()"><i class="fa-solid fa-arrow-right"></i> عودة</button>
+                    <div>
+                        <h2 id="viewer-file-name">اسم الملف</h2>
+                        <p id="viewer-file-stats">تاريخ الرفع: - | الصفوف: 0 | الأعمدة: 0</p>
+                    </div>
+                </div>
+                <div class="viewer-controls">
+                    <div class="search-box">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" id="viewer-search" placeholder="ابحث في البيانات..." onkeyup="filterViewerData()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="viewer-table-wrapper">
+                <table class="data-table excel-table" id="excel-data-table">
+                    <thead id="excel-data-thead">
+                        <!-- Headers injected dynamically -->
+                    </thead>
+                    <tbody id="excel-data-tbody">
+                        <!-- Rows injected dynamically -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="viewer-footer">
+                <div class="pagination-info" id="pagination-info">عرض 1 إلى 100</div>
+                <div class="pagination-controls">
+                    <button class="btn btn-outline" id="btn-prev-page" onclick="prevPage()"><i class="fa-solid fa-chevron-right"></i> السابق</button>
+                    <span id="current-page-display">صفحة 1</span>
+                    <button class="btn btn-outline" id="btn-next-page" onclick="nextPage()">التالي <i class="fa-solid fa-chevron-left"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Citizen Profile Fullscreen Overlay -->
+    <div id="citizen-profile-overlay" class="excel-viewer-overlay">
+        <div class="excel-viewer-content glass" style="max-width: 900px; margin: 20px auto; border-radius: 12px; overflow-y: auto;">
+            <div class="viewer-header" style="position: sticky; top: 0; background: var(--card-bg); z-index: 10; display: flex; justify-content: space-between; align-items: center;">
+                <div class="viewer-title-group">
+                    <button class="btn btn-secondary close-viewer-btn" onclick="closeCitizenProfile()"><i class="fa-solid fa-arrow-right"></i> عودة</button>
+                    <div>
+                        <h2 style="margin:0;">الملف الموحد للمواطن</h2>
+                    </div>
+                </div>
+                <div>
+                    <button class="btn btn-danger btn-sm" onclick="deleteCitizenProfile()"><i class="fa-solid fa-xmark"></i> حذف الملف</button>
+                </div>
+            </div>
+
+            <div class="profile-content" style="padding: 20px;">
+                <div class="profile-header-card glass">
+                    <div class="profile-avatar"><i class="fa-solid fa-user-tie"></i></div>
+                    <div class="profile-info">
+                        <h2 id="prof-name">اسم المواطن</h2>
+                        <div class="prof-meta">
+                            <span><i class="fa-solid fa-id-card"></i> <span id="prof-id">00000000000000</span></span>
+                            <span><i class="fa-solid fa-phone"></i> <span id="prof-phone">-</span></span>
+                            <span><i class="fa-solid fa-calendar"></i> تاريخ الإضافة: <span id="prof-date">-</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-sections-grid">
+                    <div class="prof-sec glass">
+                        <h3><i class="fa-solid fa-layer-group"></i> الخدمات المرتبطة</h3>
+                        <div class="prof-services-tags" id="prof-services-list">
+                            <!-- Tags -->
+                        </div>
+                    </div>
+
+                    <div class="prof-sec glass">
+                        <h3><i class="fa-solid fa-history"></i> سجل التحديثات</h3>
+                        <ul class="prof-updates-list" id="prof-updates-list">
+                            <!-- Updates -->
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="prof-sec glass" style="margin-top: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                        <h3><i class="fa-solid fa-folder-open"></i> المستندات المرفوعة</h3>
+                        <div>
+                            <button class="btn btn-primary btn-sm" onclick="document.getElementById('citizen-doc-upload').click()"><i class="fa-solid fa-cloud-arrow-up"></i> رفع مستند</button>
+                            <input type="file" id="citizen-doc-upload" accept="image/*,.pdf" style="display: none;" onchange="handleCitizenDocUpload(event)">
+                        </div>
+                    </div>
+                    <div class="docs-grid" id="prof-docs-grid">
+                        <!-- Docs -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
